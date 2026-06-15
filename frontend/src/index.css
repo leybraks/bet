@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+/* Paleta tipo Betano: naranja vivo sobre casi-negro */
+@theme {
+  --color-orange-400: #ff8a3d;
+  --color-orange-500: #ff6a00;
+  --color-orange-600: #f25c00;
+  --color-orange-700: #d24f00;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background-color: #0b0b0d;
+  color: #e7e7ea;
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+}
