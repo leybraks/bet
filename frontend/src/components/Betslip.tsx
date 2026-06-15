@@ -32,15 +32,23 @@ export default function Betslip() {
 
     if (mode === 'combo' && selections.length > 1) {
       await create.mutateAsync({
-        event_id: null,
-        market: 'combo',
-        outcome: `Combinada (${selections.length})`,
+        bet_type: 'combo',
         stake: stakeNum,
-        odds_taken: Number(combinedOdds.toFixed(3)),
+        selections: selections.map((s) => ({
+          event_id: s.eventId,
+          market: s.market,
+          outcome: s.outcome,
+          odds: s.price,
+          point: s.point ?? null,
+          match_label: s.matchLabel,
+          market_label: s.marketLabel ?? null,
+          outcome_label: s.outcomeLabel,
+        })),
       });
     } else {
       for (const s of selections) {
         await create.mutateAsync({
+          bet_type: 'simple',
           event_id: s.eventId,
           market: s.market,
           outcome: s.outcome,

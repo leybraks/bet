@@ -26,6 +26,9 @@ class MatchProbabilities:
     over_2_5: float
     under_2_5: float
     btts_yes: float  # ambos marcan
+    dc_1x: float  # doble oportunidad: local o empate
+    dc_12: float  # doble oportunidad: local o visitante
+    dc_x2: float  # doble oportunidad: empate o visitante
     expected_home_goals: float
     expected_away_goals: float
 
@@ -86,6 +89,9 @@ def predict(lambda_home: float, lambda_away: float, rho: float = -0.13) -> Match
         over_2_5=over,
         under_2_5=under,
         btts_yes=btts,
+        dc_1x=home + draw,
+        dc_12=home + away,
+        dc_x2=draw + away,
         expected_home_goals=lambda_home,
         expected_away_goals=lambda_away,
     )

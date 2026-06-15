@@ -49,6 +49,7 @@ export default function Layout() {
             {user ? (
               <>
                 <Link to="/mis-apuestas" className="rounded px-3 py-1.5 text-zinc-300 hover:bg-zinc-800 hover:text-white">Mis apuestas</Link>
+                <Link to="/banca" className="rounded px-3 py-1.5 text-zinc-300 hover:bg-zinc-800 hover:text-white">Banca</Link>
                 <span className="hidden px-2 text-zinc-500 sm:inline">{user.name}</span>
                 <button
                   onClick={handleLogout}

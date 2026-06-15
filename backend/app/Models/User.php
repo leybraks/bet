@@ -23,6 +23,11 @@ class User extends Authenticatable
         return $this->hasMany(Bet::class);
     }
 
+    public function bankrollSetting(): \Illuminate\Database\Eloquent\Relations\HasOne
+    {
+        return $this->hasOne(BankrollSetting::class);
+    }
+
     public function isAdmin(): bool
     {
         return $this->role === 'admin';

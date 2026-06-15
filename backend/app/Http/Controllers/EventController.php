@@ -82,14 +82,15 @@ class EventController extends Controller
 
     private const MARKET_LABELS = [
         'h2h' => 'Resultado final (1X2)',
+        'double_chance' => 'Doble Oportunidad',
         'totals' => 'Más / Menos goles',
         'btts' => 'Ambos equipos marcan',
         'corners' => 'Córners',
         'cards' => 'Tarjetas',
     ];
 
-    private const MARKET_ORDER = ['h2h', 'totals', 'btts', 'corners', 'cards'];
-    private const OUTCOME_ORDER = ['home', 'draw', 'away', 'over', 'under', 'yes', 'no'];
+    private const MARKET_ORDER = ['h2h', 'double_chance', 'totals', 'btts', 'corners', 'cards'];
+    private const OUTCOME_ORDER = ['home', 'draw', 'away', '1X', '12', 'X2', 'over', 'under', 'yes', 'no'];
 
     /**
      * Construye los mercados del partido con precios por casa, mejor precio y
@@ -110,6 +111,9 @@ class EventController extends Controller
 
             $outcomes = [];
             foreach ($rows->groupBy('outcome') as $outcome => $oddRows) {
+                // PHP castea claves de array numéricas ("12" -> 12): forzamos string
+                // de vuelta para no romper el contrato de la API (outcome es siempre string).
+                $outcome = (string) $outcome;
                 $prices = [];
                 $best = null;
                 foreach ($oddRows as $o) {
@@ -151,6 +155,9 @@ class EventController extends Controller
         if ($market === 'btts') {
             return ['yes' => 'Sí', 'no' => 'No'][$outcome] ?? $outcome;
         }
+        if ($market === 'double_chance') {
+            return ['1X' => 'Local o Empate', '12' => 'Local o Visita', 'X2' => 'Empate o Visita'][$outcome] ?? $outcome;
+        }
         // totals / corners / cards
         $p = $point !== null ? rtrim(rtrim(number_format($point, 1), '0'), '.') : '';
         return match ($outcome) {
@@ -168,6 +175,9 @@ class EventController extends Controller
             $market === 'totals' && $outcome === 'over' => 'over_2_5',
             $market === 'totals' && $outcome === 'under' => 'under_2_5',
             $market === 'btts' && $outcome === 'yes' => 'btts_yes',
+            $market === 'double_chance' && $outcome === '1X' => 'dc_1x',
+            $market === 'double_chance' && $outcome === '12' => 'dc_12',
+            $market === 'double_chance' && $outcome === 'X2' => 'dc_x2',
             default => null,
         };
 

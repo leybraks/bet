@@ -5,8 +5,9 @@ export interface Selection {
   matchLabel: string;   // "Man City vs Liverpool"
   outcome: string;      // home | draw | away | over | under | yes | no
   outcomeLabel: string; // "Local", "Más de 2.5", ...
-  market: string;       // h2h | totals | btts | corners | cards
+  market: string;       // h2h | double_chance | totals | btts | corners | cards
   marketLabel?: string; // "Más / Menos goles"
+  point?: number | null; // línea del mercado (2.5, 9.5, 3.5, ...)
   price: number;
   bookmaker?: string;
   modelProb?: number;   // probabilidad estimada por el modelo (si la hay)

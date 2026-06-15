@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BankrollSettingController;
 use App\Http\Controllers\BetController;
 use App\Http\Controllers\BookmakerController;
 use App\Http\Controllers\EventController;
@@ -36,4 +37,6 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::patch('/bets/{bet}', [BetController::class, 'update']);
     Route::delete('/bets/{bet}', [BetController::class, 'destroy']);
     Route::get('/me/performance', [BetController::class, 'performance']);
+    Route::get('/me/bankroll-settings', [BankrollSettingController::class, 'show']);
+    Route::put('/me/bankroll-settings', [BankrollSettingController::class, 'update']);
 });

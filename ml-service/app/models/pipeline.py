@@ -47,6 +47,7 @@ def _write_prediction(conn, event_id: int, probs: poisson.MatchProbabilities) ->
         "home": probs.home, "draw": probs.draw, "away": probs.away,
         "over_2_5": probs.over_2_5, "under_2_5": probs.under_2_5,
         "btts_yes": probs.btts_yes,
+        "dc_1x": probs.dc_1x, "dc_12": probs.dc_12, "dc_x2": probs.dc_x2,
     }
     stmt = insert(predictions).values(
         event_id=event_id, market="h2h", model_version=MODEL_VERSION,

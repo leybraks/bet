@@ -59,6 +59,7 @@ _EXTRA_MARKETS = [
     ("btts", None, [("yes", 1.80), ("no", 1.95)]),         # ambos marcan
     ("corners", 9.5, [("over", 1.90), ("under", 1.90)]),   # córners
     ("cards", 3.5, [("over", 2.00), ("under", 1.75)]),     # tarjetas
+    ("double_chance", None, [("1X", 1.30), ("12", 1.25), ("X2", 1.45)]),  # doble oportunidad
 ]
 
 

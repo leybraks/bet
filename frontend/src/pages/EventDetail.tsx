@@ -46,6 +46,7 @@ function MarketSection({ market, matchLabel, eventId }: { market: Market; matchL
                 outcomeLabel: o.label,
                 market: market.key,
                 marketLabel: market.label,
+                point: market.point,
                 bookmaker: chosen?.bookmaker,
               }}
             />

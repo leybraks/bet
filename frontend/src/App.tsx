@@ -7,6 +7,7 @@ import Register from './pages/Register';
 import ValueBets from './pages/ValueBets';
 import Fijas from './pages/Fijas';
 import MyBets from './pages/MyBets';
+import Bankroll from './pages/Bankroll';
 import ProtectedRoute from './components/ProtectedRoute';
 
 export default function App() {
@@ -18,6 +19,7 @@ export default function App() {
           <Route path="fijas" element={<Fijas />} />
           <Route path="picks" element={<ValueBets />} />
           <Route path="mis-apuestas" element={<ProtectedRoute><MyBets /></ProtectedRoute>} />
+          <Route path="banca" element={<ProtectedRoute><Bankroll /></ProtectedRoute>} />
           <Route path="events/:id" element={<EventDetail />} />
           <Route path="login" element={<Login />} />
           <Route path="register" element={<Register />} />
